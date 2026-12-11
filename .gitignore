@@ -1,0 +1,53 @@
+# ------- Python & uv -------
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# ------- CASDE Data & Archives -------
+Data/Sources/*
+Data/Archives/*
+!Data/Sources/.gitkeep
+!Data/Archives/.gitkeep
+!Data/Archives/FeatureExtractor.py
+!Data/Archives/Stage 2 - ExtractedFeatures.csv
+!Data/Archives/Stage 5 - CleanCorpus.parquet
+*.zip
+*.tgz
+*.whl
+
+# ------- Logs -------
+Logs/
+*.log
+
+# ------- Tooling, Caches & Language Servers -------
+.Database/
+.cache/
+.clangd/
+.ccls-cache/
+CACHEDIR.TAG
+
+# ------- Editor & IDE Settings -------
+.vscode/
+.zed/
+.idea/
+.env
+*.tmp
+*.bak
+*~
+*.swp
+
+# ------- OS -------
+Desktop.ini
+Thumbs.db
+ehthumbs.db
+.DS_Store
+.AppleDouble
+.LSOverride
