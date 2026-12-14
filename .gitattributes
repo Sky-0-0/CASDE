@@ -1,3 +1,7 @@
 * text=auto eol=lf
 *.csv binary
 *.parquet binary
+*.js linguist-vendored
+Fixtures/* linguist-vendored
+Documentation/* linguist-documentation
+Data/* linguist-vendored

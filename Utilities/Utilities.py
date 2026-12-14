@@ -4,7 +4,7 @@ from rich.text import Text
 from rich.table import Column
 from rich.console import Console
 
-# ------- Logger -------
+# ------- Logger ------- #
 class Logger:
     type LogValue = int | float | str | bool | numpy.generic | numpy.ndarray | pandas.DataFrame | pandas.Series | polars.DataFrame | polars.LazyFrame | polars.Series | lightgbm.Booster | lightgbm.LGBMClassifier | dict | list | tuple | set
     __slots__ = ("M", "F")
@@ -49,15 +49,15 @@ class Logger:
     def _Stringify(V: LogValue, D: int = 0, M: int = 10, S: set | None = None) -> str:
         if D > M: return "<MaxDepth>"
         match V:
-            # --- Primitives ---
+            # --- Primitives --- #
             case float() | numpy.floating(): return "NaN" if math.isnan(V) else ("-Inf" if V < 0 else "Inf") if math.isinf(V) else f"{V:.5f}"
             case int() | str() | bool(): return str(V)
             case numpy.generic() as V: return str(X) if isinstance(X := V.item(), (int, str, bool)) else f"{float(X):.5f}"
 
-            # --- NumPy Arrays ---
+            # --- NumPy Arrays --- #
             case numpy.ndarray(): return f"[Shape: {V.shape} | Type: {'T' if V.dtype.kind == 'T' else f'{V.dtype.str} ({V.itemsize}B)'}{f' | Distribution: ({V.min():.5f}, {V.mean():.5f}, {V.max():.5f})' if V.dtype.kind in 'iuf' and V.size > 0 else ''}]" if V.ndim > 2 or V.size > 16 else numpy.array2string(V, max_line_width=sys.maxsize, separator=", ", formatter={"float_kind": lambda X: f"{X:.5f}"})
 
-            # --- Tabular & Models ---
+            # --- Tabular & Models --- #
             case pandas.DataFrame():
                 if len(V) <= 16 and len(V.columns) == 2: return "{" + ", ".join(f"{Logger._Stringify(K, D + 1, M, S)}: {Logger._Stringify(V1, D + 1, M, S)}" for K, V1 in V.itertuples(index=False, name=None)) + "}"
                 if len(V) <= 16 and len(V.columns) <= 16: return f"\n{V.to_string(max_rows=16, max_cols=16, line_width=1000)}"
@@ -75,7 +75,7 @@ class Logger:
             case lightgbm.Booster(): return f"[Booster | Trees: {V.num_trees()} | BestIter: {V.best_iteration or '—'} | Features: {V.num_feature()}]"
             case lightgbm.LGBMClassifier(): return f"[LGBMClassifier | Fitted: {hasattr(V, 'booster_')} | Trees: {V.get_params().get('n_estimators', '—')}]"
 
-            # --- Containers ---
+            # --- Containers --- #
             case dict() | list() | tuple() | set() if S is not None and id(V) in S: return f"<Cycle:{type(V).__name__}>"
             case list() | tuple():
                 if len(V) > 16: return f"[{type(V).__name__.capitalize()} | Elements: {', '.join(Logger._Stringify(X, D + 1, M, S) for X in itertools.islice(V, 5))}, ..., {', '.join(Logger._Stringify(X, D + 1, M, S) for X in collections.deque(V, maxlen=3))} | Size: {len(V)}]"
@@ -87,7 +87,7 @@ class Logger:
                 if len(V) > 16: return f"[Set | Keys: {', '.join(str(X) for X in itertools.islice(V, 5))}, ..., {', '.join(str(X) for X in collections.deque(V, maxlen=3))} | Size: {len(V)}]"
                 C = (S or set()) | {id(V)}; return "[" + ", ".join(Logger._Stringify(X, D + 1, M, C) for X in V) + "]"
 
-            # --- Callables & Fallback ---
+            # --- Callables & Fallback --- #
             case types.FunctionType() | types.MethodType(): return f"<Function {V.__name__}>"
             case _: return str(V)
 
@@ -159,6 +159,7 @@ class Loader:
 # -------- Transforms -------- #
 class Transforms:
 
+    # --- Quantization --- #
     @staticmethod
     def Quantize(*Args):
         match Args:
@@ -189,6 +190,7 @@ class Transforms:
                 return Transforms.Quantize(numpy.asarray(G))
             case _: raise TypeError(f"[UNSUPPORTED QUANTIZABLE TYPE] Type: {type(Data)} | Value: {Data}")
 
+    # --- Tarball Extraction --- #
     @staticmethod
     def Tar(*Args) -> bytes:
         match Args:
